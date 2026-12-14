@@ -1,6 +1,6 @@
 {
   "name": "fires-bilibili-downloader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Fire's Bilibili Downloader for Microsoft Edge",
   "scripts": {

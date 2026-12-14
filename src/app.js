@@ -39,8 +39,8 @@ async function load() {
   try {
     const tabId = Number(new URLSearchParams(location.search).get("tab"));
     const tab = await chrome.tabs.get(tabId);
-    if (!tab.url?.startsWith("https://www.bilibili.com/video/"))
-      throw Error("请打开 B 站普通视频播放页，再点击扩展图标。");
+    if (!tab.url?.startsWith("https://www.bilibili.com/"))
+      throw Error("请打开 B 站视频或「稍后再看」播放页，再点击扩展图标。");
     const [r] = await chrome.scripting.executeScript({
       target: { tabId },
       world: "MAIN",

@@ -1,10 +1,20 @@
 export async function inspectPage() {
   try {
-    const match = location.pathname.match(/^\/video\/(BV[\w]+|av\d+)/i);
-    if (location.hostname !== "www.bilibili.com" || !match)
-      return { error: "请在 B 站普通视频播放页点击扩展图标。" };
-    const id = match[1],
-      p = Number(new URL(location.href).searchParams.get("p") || 1);
+    const url = new URL(location.href);
+    const later = /^\/list\/watchlater\/?$/.test(url.pathname);
+    const id = later
+      ? url.searchParams.get("bvid")
+      : url.pathname.match(/^\/video\/(BV\w+|av\d+)(?:\/|$)/i)?.[1];
+    if (
+      url.origin !== "https://www.bilibili.com" ||
+      !/^(BV[0-9a-zA-Z]{10}|av\d+)$/.test(id || "")
+    )
+      return {
+        error: later
+          ? "请先在「稍后再看」中选中视频，等地址栏出现 bvid 后再读取。"
+          : "请在普通视频或「稍后再看」播放页点击扩展图标。",
+      };
+    const p = Number(url.searchParams.get("p") || 1);
     async function api(path, args) {
       const r = await fetch(
         "https://api.bilibili.com/x/web-interface/" +
@@ -18,7 +28,7 @@ export async function inspectPage() {
       return j.data;
     }
     let info = window.__INITIAL_STATE__?.videoData;
-    if (!info || ![info.bvid, "av" + info.aid].includes(id))
+    if (later || !info || ![info.bvid, "av" + info.aid].includes(id))
       info = await api(
         "view",
         id.startsWith("av") ? { aid: id.slice(2) } : { bvid: id },
@@ -43,6 +53,7 @@ export async function inspectPage() {
       data = (await r.json()).data;
     } catch {}
     if (
+      !later &&
       !data?.dash &&
       performance.getEntriesByType("navigation")[0]?.name === location.href &&
       Number(info.cid) === Number(cid)
@@ -50,6 +61,12 @@ export async function inspectPage() {
       data = window.__playinfo__?.data;
     if (!data?.dash || data.is_preview || data.drm_type)
       throw Error("未找到可保存的完整 DASH 音视频流，请刷新视频页后重试");
+    if (
+      location.href !== url.href &&
+      new URL(location.href).searchParams.get("bvid") !==
+        url.searchParams.get("bvid")
+    )
+      throw Error("已切换视频，请重新读取");
     return {
       title:
         info.title + (info.pages?.length > 1 ? ` - P${p} ${part.part}` : ""),
