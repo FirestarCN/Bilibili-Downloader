@@ -1,0 +1,24 @@
+{
+  "name": "fires-bilibili-downloader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fire's Bilibili Downloader for Microsoft Edge",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node check.cjs",
+    "package": "npm run build && node package.cjs"
+  },
+  "dependencies": {
+    "@mediabunny/mp3-encoder": "^1.66.7",
+    "mediabunny": "^1.66.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3"
+  },
+  "optionalDependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0"
+  }
+}

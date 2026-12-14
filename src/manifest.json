@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Fire's Bilibili Downloader",
+  "version": "1.0.0",
+  "description": "保存当前 B 站分 P 的原始轨道、MP4、MKV 或 MP3。所有转换都在本地完成。",
+  "action": { "default_title": "Fire's Bilibili Downloader · 保存当前分 P" },
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "action.js" },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["https://*.bilivideo.com/*", "https://*.bilivideo.cn/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

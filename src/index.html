@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Fire's Bilibili Downloader · 保存音视频</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <main>
+      <header>
+        <img src="icon.png" width="34" alt="" /><span
+          >Fire's Bilibili Downloader</span
+        ><button id="retry">重新读取</button>
+      </header>
+      <article>
+        <div id="meta">正在读取当前分 P…</div>
+        <h1 id="title">准备下载</h1>
+        <fieldset disabled>
+          <legend>保存格式</legend>
+          <section id="options"></section>
+          <label id="quality">画质与编码<select id="video"></select></label
+          ><label id="sound">音频质量<select id="audio"></select></label>
+          <button id="save">选择位置并保存 ↓</button>
+        </fieldset>
+        <progress hidden max="1"></progress>
+        <p role="status"></p>
+        <button id="cancel" hidden>取消任务</button>
+      </article>
+      <footer>仅在本机处理 · 保存期间请保持此标签页打开</footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
